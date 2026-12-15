@@ -694,3 +694,559 @@ body {
   background-color: #030202;
   border-color: #030202;
 }
+
+
+/* =========================================================
+   MUZAKKERY UI UPGRADE — WARM EDITORIAL BAKERY
+   Hover effects, scroll reveal, patterned sections, responsive polish
+========================================================= */
+:root {
+    --bakery-espresso: #2b170f;
+    --bakery-coffee: #573522;
+    --bakery-caramel: #a87543;
+    --bakery-gold: #d5b277;
+    --bakery-cream: #fff9ef;
+    --bakery-paper: #f7efe2;
+    --bakery-ink: #39271c;
+    --bakery-muted: #796451;
+    --bakery-shadow: 0 18px 48px rgba(55, 32, 18, .11);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+}
+
+body {
+    color: var(--bakery-ink);
+    background: var(--bakery-cream);
+    overflow-x: hidden;
+}
+
+/* Navbar tetap terlihat ketika halaman digulir. */
+.bg-nav {
+    position: fixed;
+    inset: 0 0 auto;
+    padding-top: 13px !important;
+    padding-bottom: 13px !important;
+    transition: background .35s ease, box-shadow .35s ease, padding .35s ease;
+}
+
+.bg-nav.navbar-scrolled {
+    background: rgba(43, 23, 15, .95) !important;
+    box-shadow: 0 10px 30px rgba(24, 12, 7, .18);
+    backdrop-filter: blur(14px);
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+}
+
+.bg-nav .navbar-brand img {
+    border-radius: 14px;
+    object-fit: cover;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .18);
+    transition: transform .35s ease;
+}
+
+.bg-nav .navbar-brand:hover img {
+    transform: rotate(-5deg) scale(1.06);
+}
+
+.bg-nav .navbar-nav .nav-link {
+    position: relative;
+    padding: 9px 2px !important;
+    margin-inline: 13px !important;
+    color: var(--bakery-cream) !important;
+    font-weight: 600;
+    transition: color .25s ease;
+}
+
+.bg-nav .navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 5px;
+    background: var(--bakery-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .28s ease;
+}
+
+.bg-nav .navbar-nav .nav-link:hover,
+.bg-nav .navbar-nav .nav-link.active {
+    color: var(--bakery-gold) !important;
+}
+
+.bg-nav .navbar-nav .nav-link:hover::after,
+.bg-nav .navbar-nav .nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 249, 239, .45) !important;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 .2rem rgba(213, 178, 119, .25) !important;
+}
+
+/* Progress tipis di atas halaman. */
+.scroll-progress {
+    position: fixed;
+    z-index: 2000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #b17b45, #e5c990, #fff0c9);
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+    box-shadow: 0 0 12px rgba(213, 178, 119, .45);
+}
+
+/* Hero dibuat sedikit lebih hidup, tetapi tetap elegan. */
+.home-slide {
+    position: relative;
+    isolation: isolate;
+}
+
+.home-slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse at 50% 25%, rgba(213, 178, 119, .13), transparent 48%);
+    pointer-events: none;
+}
+
+.carousel-item.active .home-content {
+    animation: heroContentIn .85s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+@keyframes heroContentIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.home-tag {
+    padding: 8px 13px;
+    border: 1px solid rgba(213, 178, 119, .45);
+    border-radius: 999px;
+    background: rgba(43, 23, 15, .34);
+    backdrop-filter: blur(8px);
+}
+
+.home-content h1 {
+    text-shadow: 0 8px 35px rgba(0, 0, 0, .28);
+}
+
+.btn-home-primary {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+}
+
+.btn-home-primary::before {
+    content: '';
+    position: absolute;
+    top: -80%;
+    left: -45%;
+    width: 35%;
+    height: 260%;
+    background: rgba(255, 255, 255, .35);
+    transform: rotate(25deg);
+    transition: left .55s ease;
+}
+
+.btn-home-primary:hover::before { left: 125%; }
+
+.hero-card {
+    transform-origin: center bottom;
+    will-change: transform;
+}
+
+.hero-card.card-left:hover,
+.hero-card.card-right:hover,
+.hero-card.card-center:hover {
+    transform: translateY(-13px) rotate(0deg) scale(1.035);
+    box-shadow: 0 25px 55px rgba(15, 7, 3, .52);
+    border-color: rgba(213, 178, 119, .85);
+}
+
+.hero-card:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--bakery-gold);
+    outline-offset: 4px;
+}
+
+/* Background tiap section memakai tone dan pattern yang masih satu palet. */
+#about,
+#Menu,
+#review,
+#contact {
+    position: relative;
+    isolation: isolate;
+}
+
+#about::before,
+#Menu::before,
+#review::before,
+#contact::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+#about::before {
+    background-color: #f6ecdc;
+    background-image:
+        radial-gradient(rgba(151, 105, 62, .10) 1px, transparent 1px),
+        radial-gradient(ellipse at 15% 20%, rgba(255, 255, 255, .8), transparent 42%);
+    background-size: 22px 22px, auto;
+}
+
+#Menu::before {
+    background-color: #fffaf2;
+    background-image:
+        radial-gradient(rgba(173, 128, 82, .10) .8px, transparent .8px),
+        linear-gradient(135deg, rgba(213, 178, 119, .045) 25%, transparent 25%, transparent 50%, rgba(213, 178, 119, .045) 50%, rgba(213, 178, 119, .045) 75%, transparent 75%);
+    background-size: 24px 24px, 42px 42px;
+}
+
+#review::before {
+    background-color: #efe2d1;
+    background-image:
+        radial-gradient(ellipse at 85% 10%, rgba(255, 255, 255, .72), transparent 36%),
+        radial-gradient(rgba(121, 82, 48, .08) .8px, transparent .8px);
+    background-size: auto, 20px 20px;
+}
+
+#contact::before {
+    background-color: #f8f1e7;
+    background-image:
+        linear-gradient(135deg, rgba(164, 119, 76, .045) 25%, transparent 25%, transparent 50%, rgba(164, 119, 76, .045) 50%, rgba(164, 119, 76, .045) 75%, transparent 75%);
+    background-size: 36px 36px;
+}
+
+#about,
+#Menu,
+#review {
+    padding-top: 82px !important;
+    padding-bottom: 82px !important;
+}
+
+#about h3,
+#Menu h3,
+#review h3,
+#contact h3 {
+    color: var(--bakery-coffee);
+    letter-spacing: .13em;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+}
+
+#about > .row:first-child h3::after,
+#Menu > .row:first-child h3::after,
+#review > .row:first-child h3::after,
+#contact h3::after {
+    content: '';
+    display: block;
+    width: 58px;
+    height: 3px;
+    margin: 17px auto 0;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--bakery-caramel), var(--bakery-gold));
+}
+
+#about .lead,
+#Menu .lead,
+#review .lead {
+    color: var(--bakery-muted);
+}
+
+/* About cards and stats. */
+.about-img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+    border: 7px solid rgba(255, 250, 242, .8);
+    box-shadow: var(--bakery-shadow) !important;
+    transition: transform .55s cubic-bezier(.2, .75, .25, 1), box-shadow .4s ease;
+}
+
+.about-img:hover {
+    transform: translateY(-7px) rotate(-.8deg) scale(1.015);
+    box-shadow: 0 26px 55px rgba(55, 32, 18, .18) !important;
+}
+
+#about .card,
+#Menu .card,
+#review .card,
+#contact .card {
+    border: 1px solid rgba(133, 91, 54, .09) !important;
+    background: rgba(255, 253, 248, .88);
+    box-shadow: 0 12px 32px rgba(62, 39, 22, .07) !important;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+#about .card:hover,
+#Menu .card:hover,
+#review .card:hover,
+#contact .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 44px rgba(62, 39, 22, .13) !important;
+    border-color: rgba(168, 117, 67, .28) !important;
+}
+
+.bakery-icon {
+    display: inline-flex;
+    width: 58px;
+    height: 58px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    color: #fff8ec;
+    font-size: 1.55rem;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #9d6a3f, #583722);
+    box-shadow: 0 9px 22px rgba(88, 55, 34, .2);
+    transition: transform .35s ease;
+}
+
+#about .card:hover .bakery-icon {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+#about .card h5,
+#Menu .card p,
+#review h5,
+#contact h5 {
+    color: var(--bakery-coffee);
+}
+
+.bakery-list { padding-left: 1.2rem; }
+.bakery-list li { padding: 5px 0; color: var(--bakery-muted); }
+.bakery-list li::marker { color: var(--bakery-caramel); }
+
+.about-stat {
+    color: var(--bakery-coffee);
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+/* Menu card: foto membesar halus saat diarahkan pointer. */
+#Menu .card-body > .mb-3 {
+    overflow: hidden;
+    border-radius: 1rem;
+}
+
+#Menu .card .menu-img {
+    width: 100%;
+    height: 245px;
+    object-fit: cover;
+    transition: transform .65s cubic-bezier(.2, .75, .25, 1), filter .45s ease;
+}
+
+#Menu .card:hover .menu-img {
+    transform: scale(1.075);
+    filter: saturate(1.08);
+}
+
+#Menu .card .card-body {
+    padding: 18px !important;
+}
+
+/* Modal detail menu. */
+.modal-bg {
+    background-color: #fff8ed;
+    background-image: radial-gradient(rgba(173, 128, 82, .08) .8px, transparent .8px);
+    background-size: 22px 22px;
+}
+
+.modal-bg .modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: rgba(255, 248, 237, .88);
+    backdrop-filter: blur(12px);
+}
+
+.btn-roti {
+    color: #fff8ed;
+    background: var(--bakery-coffee);
+    border: 1px solid var(--bakery-coffee);
+    transition: transform .25s ease, background .25s ease;
+}
+
+.btn-roti:hover {
+    color: var(--bakery-espresso);
+    background: var(--bakery-gold);
+    transform: translateY(-2px);
+}
+
+/* Review: bintang dan form terasa lebih responsif. */
+#review .form-control {
+    padding: 12px 14px;
+    color: var(--bakery-ink);
+    border: 1px solid rgba(121, 82, 48, .18);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .82);
+    transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+#review .form-control:focus {
+    border-color: var(--bakery-caramel);
+    background: #fff;
+    box-shadow: 0 0 0 .22rem rgba(168, 117, 67, .13);
+}
+
+#review button[type="submit"] {
+    color: #fff8ed;
+    border: 0;
+    background: linear-gradient(115deg, #6b432a, #a87543);
+    box-shadow: 0 9px 22px rgba(88, 55, 34, .18);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#review button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(88, 55, 34, .25);
+}
+
+.star-rating i {
+    color: #c9bca9;
+    transition: color .2s ease, transform .2s ease;
+}
+
+.star-rating i.active,
+.star-rating i.hover { color: #d39a38; }
+.star-rating i:hover { transform: translateY(-4px) scale(1.16); }
+
+/* Contact and footer. */
+#contact .card { background: rgba(255, 253, 249, .92) !important; }
+#contact iframe { display: block; border: 5px solid rgba(255, 255, 255, .72) !important; }
+
+.footer {
+    color: rgba(255, 249, 239, .82) !important;
+    background: var(--bakery-espresso) !important;
+}
+
+.footer .copyright a,
+.footer .link a {
+    color: var(--bakery-gold) !important;
+    transition: color .25s ease;
+}
+
+.footer .copyright a:hover,
+.footer .link a:hover { color: #fff !important; }
+
+.btn-social-media,
+.btn-social-media1,
+.btn-social-media2,
+.btn-social-media3 {
+    transition: transform .28s ease, color .28s ease, background-color .28s ease, box-shadow .28s ease;
+}
+
+.btn-social-media:hover,
+.btn-social-media1:hover,
+.btn-social-media2:hover,
+.btn-social-media3:hover {
+    transform: translateY(-4px) rotate(-5deg);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .18);
+}
+
+/* Scroll reveal: kelas ditambahkan oleh JavaScript. */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity .75s ease, transform .75s cubic-bezier(.2, .75, .25, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-on-scroll.reveal-from-left { transform: translateX(-38px); }
+.reveal-on-scroll.reveal-from-right { transform: translateX(38px); }
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* Tombol back-to-top hanya muncul setelah halaman digulir. */
+.back-to-top {
+    position: fixed;
+    z-index: 1500;
+    right: 24px;
+    bottom: 24px;
+    display: inline-flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 249, 239, .4);
+    border-radius: 50%;
+    color: #fff8ed;
+    background: linear-gradient(145deg, #9d6a3f, #4b2d1b);
+    box-shadow: 0 12px 28px rgba(43, 23, 15, .25);
+    font-size: 1.15rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity .3s ease, visibility .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    color: var(--bakery-espresso);
+    background: var(--bakery-gold);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(43, 23, 15, .3);
+}
+
+/* Perangkat kecil dan preferensi reduced-motion. */
+@media (max-width: 991px) {
+    .bg-nav {
+        background: rgba(43, 23, 15, .96) !important;
+        backdrop-filter: blur(12px);
+    }
+
+    .bg-nav .navbar-collapse {
+        padding-inline: 8px;
+    }
+
+    .bg-nav .navbar-nav .nav-link { margin-inline: 4px !important; }
+    #about, #Menu, #review { padding-top: 62px !important; padding-bottom: 62px !important; }
+}
+
+@media (max-width: 767px) {
+    .bg-nav .navbar-brand img { width: 46px; height: 46px; }
+    .home-content h1 { font-size: clamp(32px, 9vw, 44px); }
+    .home-content p { font-size: 14px; }
+    #Menu .card .menu-img { height: 220px; }
+    .back-to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
+}
